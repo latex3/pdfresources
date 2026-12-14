@@ -3973,7 +3973,9 @@
 % but we allow to set an empty value.
 % If the value begin with an optional argument, we assume a multilanguage clist and
 % use only the first value.
-% The values are expanded with \cs{text_expand:n}
+% The values are expanded with \cs{text_expand:n}.
+% We set \cs{Hy@pdfstringtrue} so that \cs{texorpdfstring} inside arguments are 
+% expanded as expected. 
 %    \begin{macrocode}
 \regex_new:N\l_@@_optlang_regex
 \regex_set:Nn\l_@@_optlang_regex {\A\[([A-Za-z\-]+)\](.*)}
@@ -3981,9 +3983,10 @@
 \cs_new_protected:Npn \@@_setup_info_key:nn #1 #2
   {
     \keys_define:nn { hyp }
-      {
+      {        
         pdf#1  .code:n =
-          {
+          {{
+            \Hy@pdfstringtrue
             \tl_set:Ne\l_@@_tmpa_tl {\text_expand:n{##1}}
             \@@_store_metadata:no {pdf#1}{\l_@@_tmpa_tl}
             \tl_if_empty:NTF \l_@@_tmpa_tl
@@ -4021,12 +4024,13 @@
                     \pdfmanagement_add:nne {Info}{#2}{\l_@@_tmpa_str}
                   }
               }
-          }
+          }}
       }
     \keys_define:nn { hyp / info }
       {
         #2  .code:n =
-          {
+          {{
+            \Hy@pdfstringtrue
             \tl_set:Ne\l_@@_tmpa_tl {\text_expand:n{##1}}
             \@@_store_metadata:eo {pdf\str_lowercase:n{#1}}{\l_@@_tmpa_tl}
             \tl_if_blank:nTF {##1}
@@ -4040,7 +4044,7 @@
                     \pdfmanagement_add:nne {Info}{#2}{\l_@@_tmpa_str}
                   }
               }
-          }
+          }}
         ,unknown .code:n =
          {
             \@@_text_pdfstring_info:eN {##1}\l_@@_tmpa_str

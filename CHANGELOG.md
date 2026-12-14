@@ -7,8 +7,10 @@ this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
 * removed tests for `development_id` and pdfversion (now unneeded after more than 3 years) (issue #122)
+* hyperref-generic.dtx: honor `\texorpdfstring*  in pdftitle and similar keys.
 
 ## [2026-10-06]
+
  
 ### Changed
 * removed luacolor code from pdfmanagement-firstaid, luacolor has the code now.
