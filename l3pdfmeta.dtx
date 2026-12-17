@@ -1216,6 +1216,8 @@
     ,max_pdf_version  = 1.7        %maximum
     ,tagged           =
     ,link_Contents    =
+% a dc:title in xmp is required:    
+    ,dc:title         =
   }
 \prop_gset_from_keyval:cn { g_@@_standard_pdf/UA-2_prop }
   {
@@ -1224,6 +1226,8 @@
     ,year             = 2024
     ,min_pdf_version  = 2.0        %minimum
     ,tagged           =
+% a dc:title in xmp is required:        
+    ,dc:title         =
   }
 %    \end{macrocode}
 % \end{variable}
@@ -3410,6 +3414,20 @@
         }
        \@@_xmp_date_split:VN\l_@@_xmp_currentdate_tl\l_@@_xmp_currentdate_seq
        \hook_use:n { pdfmeta/xmp }
+       \pdfmeta_standard_family:nn{UA}
+        {
+          \pdfmeta_standard_verify:nF{dc:title}
+           {
+             \tl_if_empty:eT{\GetDocumentProperty{hyperref/pdftitle}}
+              {
+                \msg_warning:nnn { pdf }{validation-failure}
+                {
+                  The~UA-standard~requires~a~title~in~the~XMP-metadata.~                   
+                  Use~\title~or~\hypersetup{pdftitle=.--}
+                }              
+              }
+           }  
+        }
        \@@_xmp_build_packet:
        \pdf_object_new:n {__pdfmeta/xmp}
        \exp_args:No
