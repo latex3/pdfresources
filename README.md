@@ -1,6 +1,6 @@
 # LaTeX PDF management bundle
 
-Version: 0.97d, 2026-10-06
+Version: 0.97e, 2026-11-17
 
 This package is used to load the PDF management code
 of LaTeX.

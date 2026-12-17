@@ -5,7 +5,7 @@ first release 0.95a, 2021-02-23 will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 this project uses date-based 'snapshot' version identifiers.
 
-## [Unreleased]
+## [2026-11-17]
 * removed tests for `development_id` and pdfversion (now unneeded after more than 3 years) (issue #122)
 * hyperref-generic.dtx: honor `\texorpdfstring*  in pdftitle and similar keys.
 * l3pdfmeta.dtx: add ua-test for title, issue #123

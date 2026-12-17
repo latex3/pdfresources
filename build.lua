@@ -1,6 +1,6 @@
 #!/usr/bin/env texlua
-packageversion="0.97d"
-packagedate="2026-10-06"
+packageversion="0.97e"
+packagedate="2026-11-17"
 
 local luatexstatus = status.list()
 

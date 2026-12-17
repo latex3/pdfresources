@@ -1,5 +1,5 @@
 --  This is file lualinksplit.lua
---  Version: 0.97d, 2026-10-06
+--  Version: 0.97e, 2026-11-17
 --
 --  Copyright (C) 2025 Marcel Krüger, The LaTeX Project
 --  
