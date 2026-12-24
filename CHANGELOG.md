@@ -6,6 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 this project uses date-based 'snapshot' version identifiers.
 
 ## [Unreleased]
+* hyperref-generic.dtx: correct defaults of pdftitle,pdfauthor and pdfsubject, issue#126
 * l3pdfmeta: avoid duplicated pdfxid schema, issue #125
 
 ## [2026-11-17]

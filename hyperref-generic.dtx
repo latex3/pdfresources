@@ -4159,9 +4159,9 @@
 % Now we set some default values
 %    \begin{macrocode}
 \keys_set:nn { hyp} {pdfcreator = LaTeX~with~hyperref}
-\keys_set:nn { hyp} {pdfauthor  = }
-\keys_set:nn { hyp} {pdftitle   = }
-\keys_set:nn { hyp} {pdfsubject  = }
+\keys_set:ne { hyp} {pdfauthor  = \GetDocumentProperty{hyperref/pdfauthor}}
+\keys_set:ne { hyp} {pdftitle   = \GetDocumentProperty{hyperref/pdftitle}}
+\keys_set:ne { hyp} {pdfsubject  = \GetDocumentProperty{hyperref/subject}}
 %    \end{macrocode}
 %
 % \subsection{hyperxmp keys}
