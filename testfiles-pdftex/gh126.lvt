@@ -1,0 +1,19 @@
+\DocumentMetadata{}
+\input{regression-test}
+\documentclass{report}
+\title[pdftitle=PDF Title]{Title}
+\author[pdfauthor=PDF Author]{Author}
+\usepackage{hyperref}
+
+\begin{document}
+\START
+\TEST{pdftitle,pdfauthor}
+{
+  \ASSERT{\GetDocumentProperty{hyperref/pdftitle}}{PDF Title}
+  \ASSERT{\GetDocumentProperty{hyperref/pdfauthor}}{PDF Author}
+}
+
+PDF Title: \GetDocumentProperty{hyperref/pdftitle}
+  
+PDF Author: \GetDocumentProperty{hyperref/pdfauthor}
+\end{document}
